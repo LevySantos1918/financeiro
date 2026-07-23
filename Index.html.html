@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Planilha Financeira</title>
+    <style>
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .planilha {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 650px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .mes {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .mes input {
+            padding: 8px;
+            width: 200px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #e6f0ff;
+        }
+        input[type="number"] {
+            width: 90%;
+            padding: 6px;
+            border: none;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .saldo {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #2a2a2a;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="planilha">
+        <h1>📊 Planilha Financeira</h1>
+        
+        <!-- Campo para o mês -->
+        <div class="mes">
+            <label for="mes">Mês Referente:</label><br>
+            <input type="text" id="mes" placeholder="Ex: Julho 2026">
+        </div>
+
+        <table>
+            <tr>
+                <th>Descrição</th>
+                <th>Valor (R$)</th>
+            </tr>
+            <tr>
+                <td>Salário</td>
+                <td><input type="number" id="salario"></td>
+            </tr>
+            <tr>
+                <td>PAI (valor a receber)</td>
+                <td><input type="number" id="pai"></td>
+            </tr>
+            <tr>
+                <td>Junior (valor a receber)</td>
+                <td><input type="number" id="junior"></td>
+            </tr>
+            <tr>
+                <td>Nubank</td>
+                <td><input type="number" id="nubank"></td>
+            </tr>
+            <tr>
+                <td>Mercado Pago</td>
+                <td><input type="number" id="mercado"></td>
+            </tr>
+            <tr>
+                <td>Digio</td>
+                <td><input type="number" id="digio"></td>
+            </tr>
+            <tr>
+                <td>Rastreador</td>
+                <td><input type="number" id="rastreador"></td>
+            </tr>
+        </table>
+        <button onclick="calcular()">Calcular Saldo</button>
+        <div class="saldo" id="resultado"></div>
+    </div>
+
+    <script>
+        // Carregar dados salvos
+        window.onload = function() {
+            let campos = ["mes","salario","pai","junior","nubank","mercado","digio","rastreador"];
+            campos.forEach(campo => {
+                if(localStorage.getItem(campo)) {
+                    document.getElementById(campo).value = localStorage.getItem(campo);
+                }
+            });
+            calcular();
+        }
+
+        function calcular() {
+            let mes = document.getElementById("mes").value || "";
+            let salario = parseFloat(document.getElementById("salario").value) || 0;
+            let pai = parseFloat(document.getElementById("pai").value) || 0;
+            let junior = parseFloat(document.getElementById("junior").value) || 0;
+            let nubank = parseFloat(document.getElementById("nubank").value) || 0;
+            let mercado = parseFloat(document.getElementById("mercado").value) || 0;
+            let digio = parseFloat(document.getElementById("digio").value) || 0;
+            let rastreador = parseFloat(document.getElementById("rastreador").value) || 0;
+
+            // Salvar no navegador
+            localStorage.setItem("mes", mes);
+            localStorage.setItem("salario", salario);
+            localStorage.setItem("pai", pai);
+            localStorage.setItem("junior", junior);
+            localStorage.setItem("nubank", nubank);
+            localStorage.setItem("mercado", mercado);
+            localStorage.setItem("digio", digio);
+            localStorage.setItem("rastreador", rastreador);
+
+            // Salário + valores a receber
+            let receitaTotal = salario + pai + junior;
+
+            // Despesas
+            let despesas = nubank + mercado + digio + rastreador;
+
+            let saldo = receitaTotal - despesas;
+            document.getElementById("resultado").innerText = 
+                "Saldo disponível em " + mes + ": R$ " + saldo.toFixed(2);
+        }
+    </script>
+</body>
+</html>
